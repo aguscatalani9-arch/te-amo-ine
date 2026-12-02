@@ -710,4 +710,296 @@
           <div class="timeline-date">1 de Abril, 2026</div>
           <h3 class="timeline-title">Nuestra primera noche juntos en tu depto</h3>
           <!-- FOTO 4: Reemplazá el src con tu foto (ej: src="foto4.jpg") -->
-          <img class="timeline-photo" src="
+          <img class="timeline-photo" src="https://images.unsplash.com/photo-1522673607200-164d1b6ce486?auto=format&fit=crop&w=600&q=80" alt="Primera noche juntos">
+          <p class="timeline-desc">Dormir abrazados y despertarme al lado tuyo.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. TARJETAS INTERACTIVAS -->
+    <section class="section">
+      <div class="section-header">
+        <h2>Lo que amo de nosotros</h2>
+        <p>Tocá la tarjeta para ir pasando</p>
+      </div>
+
+      <div class="deck-container">
+        <div class="reason-card" id="reason-card" onclick="nextReason()">
+          <span class="reason-tag" id="reason-tag">Recuerdo 1 de 7</span>
+          <div class="reason-text" id="reason-text">Salir a dar vueltas en el auto sin ningún destino, solo escuchando música y charlando con vos.</div>
+          <div class="tap-hint">Tocá para ver otro ♥</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. CUPONERA DIGITAL -->
+    <section class="section">
+      <div class="section-header">
+        <h2>Vales para vos</h2>
+        <p>Escribí lo que quieras en cada vale y tocalo para canjear</p>
+      </div>
+
+      <div class="coupons-list" id="coupons-list">
+        <div class="coupon" data-index="0">
+          <div class="coupon-info">
+            <h4>Vale #1</h4>
+            <input
+              type="text"
+              class="coupon-input"
+              placeholder="Escribí acá qué querés..."
+              aria-label="Contenido del Vale 1"
+            />
+          </div>
+          <button type="button" class="coupon-btn" onclick="redeemCoupon(this.closest('.coupon'))">Canjear</button>
+        </div>
+
+        <div class="coupon" data-index="1">
+          <div class="coupon-info">
+            <h4>Vale #2</h4>
+            <input
+              type="text"
+              class="coupon-input"
+              placeholder="Escribí acá qué querés..."
+              aria-label="Contenido del Vale 2"
+            />
+          </div>
+          <button type="button" class="coupon-btn" onclick="redeemCoupon(this.closest('.coupon'))">Canjear</button>
+        </div>
+
+        <div class="coupon" data-index="2">
+          <div class="coupon-info">
+            <h4>Vale #3</h4>
+            <input
+              type="text"
+              class="coupon-input"
+              placeholder="Escribí acá qué querés..."
+              aria-label="Contenido del Vale 3"
+            />
+          </div>
+          <button type="button" class="coupon-btn" onclick="redeemCoupon(this.closest('.coupon'))">Canjear</button>
+        </div>
+
+        <div class="coupon" data-index="3">
+          <div class="coupon-info">
+            <h4>Vale #4</h4>
+            <input
+              type="text"
+              class="coupon-input"
+              placeholder="Escribí acá qué querés..."
+              aria-label="Contenido del Vale 4"
+            />
+          </div>
+          <button type="button" class="coupon-btn" onclick="redeemCoupon(this.closest('.coupon'))">Canjear</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. CARTA FINAL -->
+    <section class="section">
+      <div class="section-header">
+        <h2>Para vos, Ine</h2>
+        <p>Unas palabras por nuestro primer año</p>
+      </div>
+
+      <div class="envelope-wrapper">
+        <div class="letter-closed" id="letter-closed" onclick="openLetter()">
+          <div class="wax-seal">♥</div>
+          <h3 class="serif" style="font-size: 24px; color: var(--primary);">Tocá el sello para abrir la carta</h3>
+          <p style="font-size: 13px; color: var(--text-muted); margin-top: 4px;">Escrita con todo mi amor</p>
+        </div>
+
+        <div class="letter-content" id="letter-content">
+          <p>Amor,</p>
+          <p>Parece mentira que ya pasó un año entero desde aquel 18 de diciembre. Cuando miro para atrás y me acuerdo de cómo empezó todo —desde nuestro primer beso en septiembre, las primeras meriendas juntos y cada paso que fuimos dando— me doy cuenta de lo rápido que te volviste mi persona favorita y mi lugar seguro.</p>
+          <p>Me gusta todo de vos. Me encanta cómo sos, tu forma de ser conmigo y lo bien que me hacés sentir incluso en los días más simples. Para mí, los mejores planes no necesitan nada raro: con salir a dar una vuelta en el auto, ir a comer o merendar juntos, salir a pasear o simplemente quedarnos abrazados antes de dormir, ya me alcanza para ser feliz.</p>
+          <p>Gracias por acompañarme este año, por bancarme siempre y por compartir tus días conmigo. Ojalá este sea solo el primero de muchísimos años más juntos.</p>
+          <p>Te amo muchísimo, Ine. Feliz primer aniversario.</p>
+          <div class="letter-sign">Con amor, Agus ♥</div>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      Hecho especialmente para vos • 18/12/2026
+    </footer>
+  </div>
+
+  <script>
+    // 1. Pétalos y corazones flotantes
+    const particlesContainer = document.getElementById('particles-container');
+    const symbols = ['♥', '🌸', '✿', '♥'];
+
+    function createParticle() {
+      const el = document.createElement('div');
+      el.classList.add('particle');
+      el.innerText = symbols[Math.floor(Math.random() * symbols.length)];
+      el.style.left = Math.random() * 100 + 'vw';
+      el.style.fontSize = (Math.random() * 10 + 10) + 'px';
+      el.style.color = Math.random() > 0.5 ? '#c86d7b' : '#c59b6d';
+      const duration = Math.random() * 6 + 7;
+      el.style.animationDuration = duration + 's';
+      particlesContainer.appendChild(el);
+
+      setTimeout(() => {
+        el.remove();
+      }, duration * 1000);
+    }
+
+    setInterval(createParticle, 700);
+
+    // 2. Música de fondo a volumen bajito (25%)
+    const audio = document.getElementById('bg-music');
+    const musicBtn = document.getElementById('music-btn');
+    const musicLabel = document.getElementById('music-label');
+    audio.volume = 0.25;
+
+    function toggleMusic() {
+      if (audio.paused) {
+        audio.play().then(() => {
+          musicBtn.classList.add('playing');
+          musicLabel.innerText = 'Sonando';
+        }).catch(() => {});
+      } else {
+        audio.pause();
+        musicBtn.classList.remove('playing');
+        musicLabel.innerText = 'Pausada';
+      }
+    }
+
+    function startExperience() {
+      if (audio.paused) {
+        audio.play().then(() => {
+          musicBtn.classList.add('playing');
+          musicLabel.innerText = 'Sonando';
+        }).catch(() => {});
+      }
+      document.getElementById('contador-sec').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    // 3. Contador en tiempo real (desde el 18 de diciembre de 2025 a las 01:00 AM)
+    const startDate = new Date('2025-12-18T01:00:00').getTime();
+
+    function updateCounter() {
+      const now = new Date().getTime();
+      const diff = Math.max(0, now - startDate);
+
+      const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+      const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+      const seconds = Math.floor((diff % (1000 * 60)) / 1000);
+
+      document.getElementById('days').innerText = days;
+      document.getElementById('hours').innerText = String(hours).padStart(2, '0');
+      document.getElementById('minutes').innerText = String(minutes).padStart(2, '0');
+      document.getElementById('seconds').innerText = String(seconds).padStart(2, '0');
+    }
+
+    setInterval(updateCounter, 1000);
+    updateCounter();
+
+    // 4. Tarjetas interactivas
+    const reasons = [
+      "Salir a dar vueltas en el auto sin ningún destino, solo escuchando música y charlando con vos.",
+      "Nuestras salidas a merendar o a comer juntos, donde siempre nos terminamos riendo de cualquier cosa.",
+      "Dormir abrazados y sentir esa paz de tenerte cerca.",
+      "Salir a pasear juntos y disfrutar el tiempo sin apuro.",
+      "Me gusta todo de vos: tu sonrisa, tu forma de mirarme y cómo sos conmigo.",
+      "Lo fácil y lindo que se siente compartir cualquier momento simple a tu lado.",
+      "Saber que después de un año, seguís siendo mi persona favorita todos los días."
+    ];
+
+    let currentReason = 0;
+
+    function nextReason() {
+      const card = document.getElementById('reason-card');
+      const tag = document.getElementById('reason-tag');
+      const text = document.getElementById('reason-text');
+
+      card.classList.add('flipping');
+      setTimeout(() => {
+        currentReason = (currentReason + 1) % reasons.length;
+        tag.innerText = `Recuerdo ${currentReason + 1} de ${reasons.length}`;
+        text.innerText = reasons[currentReason];
+        card.classList.remove('flipping');
+      }, 200);
+    }
+
+    // 5. Vales editables + guardado local + canje con corazones
+    const COUPONS_STORAGE_KEY = 'agus_ine_vales_v1';
+
+    function loadCouponsState() {
+      try {
+        const saved = JSON.parse(localStorage.getItem(COUPONS_STORAGE_KEY) || '[]');
+        const coupons = document.querySelectorAll('#coupons-list .coupon');
+        coupons.forEach((coupon, idx) => {
+          const item = saved[idx];
+          const input = coupon.querySelector('.coupon-input');
+          const btn = coupon.querySelector('.coupon-btn');
+          if (!item) return;
+
+          if (typeof item.text === 'string' && input) {
+            input.value = item.text;
+          }
+          if (item.redeemed) {
+            coupon.classList.add('redeemed');
+            if (btn) btn.innerText = 'Canjeado ♥';
+          }
+        });
+      } catch (e) {}
+    }
+
+    function saveCouponsState() {
+      try {
+        const coupons = document.querySelectorAll('#coupons-list .coupon');
+        const data = Array.from(coupons).map((coupon) => {
+          const input = coupon.querySelector('.coupon-input');
+          return {
+            text: input ? input.value : '',
+            redeemed: coupon.classList.contains('redeemed')
+          };
+        });
+        localStorage.setItem(COUPONS_STORAGE_KEY, JSON.stringify(data));
+      } catch (e) {}
+    }
+
+    document.querySelectorAll('#coupons-list .coupon-input').forEach((input) => {
+      input.addEventListener('input', saveCouponsState);
+    });
+
+    function redeemCoupon(el) {
+      if (!el || el.classList.contains('redeemed')) return;
+      el.classList.add('redeemed');
+      const btn = el.querySelector('.coupon-btn');
+      if (btn) btn.innerText = 'Canjeado ♥';
+      saveCouponsState();
+
+      for (let i = 0; i < 12; i++) {
+        setTimeout(createParticle, i * 60);
+      }
+    }
+
+    loadCouponsState();
+
+    // 6. Abrir carta final
+    function openLetter() {
+      document.getElementById('letter-closed').style.display = 'none';
+      document.getElementById('letter-content').classList.add('open');
+      for (let i = 0; i < 15; i++) {
+        setTimeout(createParticle, i * 70);
+      }
+    }
+
+    // Animación de aparición al bajar
+    const sections = document.querySelectorAll('.section');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        }
+      });
+    }, { threshold: 0.12 });
+
+    sections.forEach(sec => observer.observe(sec));
+  </script>
+</body>
+</html>
