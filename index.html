@@ -430,7 +430,6 @@
       align-items: center;
       justify-content: space-between;
       gap: 12px;
-      cursor: pointer;
       transition: all 0.25s ease;
       position: relative;
       overflow: hidden;
@@ -442,6 +441,11 @@
       border-color: var(--accent-gold);
     }
 
+    .coupon-info {
+      flex: 1;
+      min-width: 0;
+    }
+
     .coupon-info h4 {
       font-family: 'Cormorant Garamond', serif;
       font-size: 21px;
@@ -449,10 +453,22 @@
       font-weight: 700;
     }
 
-    .coupon-info p {
+    .coupon-input {
+      width: 100%;
+      margin-top: 6px;
+      padding: 8px 10px;
+      border-radius: 10px;
+      border: 1px solid rgba(158, 59, 75, 0.22);
+      background: var(--bg-cream);
+      color: var(--text-main);
+      font-family: 'Plus Jakarta Sans', sans-serif;
       font-size: 13px;
-      color: var(--text-muted);
-      margin-top: 2px;
+      outline: none;
+    }
+
+    .coupon-input:focus {
+      border-color: var(--primary);
+      background: #ffffff;
     }
 
     .coupon-btn {
@@ -464,6 +480,7 @@
       font-size: 12px;
       font-weight: 600;
       white-space: nowrap;
+      cursor: pointer;
       transition: all 0.2s ease;
     }
 
@@ -666,7 +683,7 @@
           <div class="timeline-date">5 de Septiembre, 2025</div>
           <h3 class="timeline-title">Nuestro primer beso</h3>
           <!-- FOTO 1: Reemplazá el src con tu foto (ej: src="foto1.jpg") -->
-          <img class="timeline-photo" src="https://i.postimg.cc/kDYqq76K/beso.jpg" alt="Nuestro primer beso">
+          <img class="timeline-photo" src="https://images.unsplash.com/photo-1518199266791-5375a83190b7?auto=format&fit=crop&w=600&q=80" alt="Nuestro primer beso">
           <p class="timeline-desc">El momento en el que todo empezó a cambiar para bien.</p>
         </div>
 
@@ -675,7 +692,7 @@
           <div class="timeline-date">29 de Octubre, 2025</div>
           <h3 class="timeline-title">Nuestra primera merienda</h3>
           <!-- FOTO 2: Reemplazá el src con tu foto (ej: src="foto2.jpg") -->
-          <img class="timeline-photo" src="https://i.postimg.cc/DJYHkyCC/merienda.jpg" alt="Primera merienda">
+          <img class="timeline-photo" src="https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=600&q=80" alt="Primera merienda">
           <p class="timeline-desc">Charlando sin darnos cuenta de cómo pasaba el tiempo.</p>
         </div>
 
@@ -684,7 +701,7 @@
           <div class="timeline-date">14 de Noviembre, 2025</div>
           <h3 class="timeline-title">La primera vez en mi casa</h3>
           <!-- FOTO 3: Reemplazá el src con tu foto (ej: src="foto3.jpg") -->
-          <img class="timeline-photo" src="https://i.postimg.cc/s1vbP7x3/casa.jpg" alt="Primera vez en mi casa">
+          <img class="timeline-photo" src="https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2?auto=format&fit=crop&w=600&q=80" alt="Primera vez en mi casa">
           <p class="timeline-desc">Compartiendo mi lugar con vos por primera vez.</p>
         </div>
 
@@ -693,231 +710,4 @@
           <div class="timeline-date">1 de Abril, 2026</div>
           <h3 class="timeline-title">Nuestra primera noche juntos en tu depto</h3>
           <!-- FOTO 4: Reemplazá el src con tu foto (ej: src="foto4.jpg") -->
-          <img class="timeline-photo" src="https://i.postimg.cc/RWz8zYRx/depto.jpg" alt="Primera noche juntos">
-          <p class="timeline-desc">Dormir abrazados y despertarme al lado tuyo.</p>
-        </div>
-      </div>
-    </section>
-
-    <!-- 4. TARJETAS INTERACTIVAS -->
-    <section class="section">
-      <div class="section-header">
-        <h2>Lo que amo de nosotros</h2>
-        <p>Tocá la tarjeta para ir pasando</p>
-      </div>
-
-      <div class="deck-container">
-        <div class="reason-card" id="reason-card" onclick="nextReason()">
-          <span class="reason-tag" id="reason-tag">Recuerdo 1 de 7</span>
-          <div class="reason-text" id="reason-text">Salir a dar vueltas en el auto sin ningún destino, solo escuchando música y charlando con vos.</div>
-          <div class="tap-hint">Tocá para ver otro ♥</div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 5. CUPONERA DIGITAL -->
-    <section class="section">
-      <div class="section-header">
-        <h2>Vales para vos</h2>
-        <p>Tocá cualquiera para canjearlo cuando quieras</p>
-      </div>
-
-      <div class="coupons-list">
-        <div class="coupon" onclick="redeemCoupon(this)">
-          <div class="coupon-info">
-            <h4>Vale por una merienda o cena</h4>
-            <p>Vos elegís el lugar y lo que quieras pedir.</p>
-          </div>
-          <button class="coupon-btn">Canjear</button>
-        </div>
-
-        <div class="coupon" onclick="redeemCoupon(this)">
-          <div class="coupon-info">
-            <h4>Vale por una vuelta en auto</h4>
-            <p>Con tu música favorita y parada donde vos digas.</p>
-          </div>
-          <button class="coupon-btn">Canjear</button>
-        </div>
-
-        <div class="coupon" onclick="redeemCoupon(this)">
-          <div class="coupon-info">
-            <h4>Vale por noche de pelis y caricias</h4>
-            <p>Sin celulares, comida rica y dormir abrazados.</p>
-          </div>
-          <button class="coupon-btn">Canjear</button>
-        </div>
-
-        <div class="coupon" onclick="redeemCoupon(this)">
-          <div class="coupon-info">
-            <h4>Vale por un comodín libre</h4>
-            <p>Válido por cualquier plan o capricho que tengas ganas de hacer.</p>
-          </div>
-          <button class="coupon-btn">Canjear</button>
-        </div>
-      </div>
-    </section>
-
-    <!-- 6. CARTA FINAL -->
-    <section class="section">
-      <div class="section-header">
-        <h2>Para vos, Ine</h2>
-        <p>Unas palabras por nuestro primer año</p>
-      </div>
-
-      <div class="envelope-wrapper">
-        <div class="letter-closed" id="letter-closed" onclick="openLetter()">
-          <div class="wax-seal">♥</div>
-          <h3 class="serif" style="font-size: 24px; color: var(--primary);">Tocá el sello para abrir la carta</h3>
-          <p style="font-size: 13px; color: var(--text-muted); margin-top: 4px;">Escrita con todo mi amor</p>
-        </div>
-
-        <div class="letter-content" id="letter-content">
-          <p>Mi amor,</p>
-          <p>Ya paso bastante tiempo desde el 18 de diciembre. Cuando pienso y me acuerdo de cómo empezó todo —desde nuestro primer beso en bariloche, las primeras veces que saliamos a dar vuelta juntos— me doy cuenta de lo rápido que te volviste mi persona favorita y mi lugar seguro.</p>
-          <p>Me gusta todo de vos. Me encanta cómo sos, tu forma de ser conmigo y lo feliz que me hacés sentir todos los días. ME encanta compartir planes con vos sea planeado o que salga de imprevisto, con que estes vos ahi soy super feliz.</p>
-          <p>Gracias por acompañarme este año, por estar siempre y por compartir tus días conmigo. Ojalá y espero tenerte toda mi vida.</p>
-          <p>Te amo muchísimo, Ine. Feliz primer año.</p>
-          <div class="letter-sign">Con amor, Agus ♥</div>
-        </div>
-      </div>
-    </section>
-
-    <footer>
-      Hecho especialmente para vos • 18/12/2026
-    </footer>
-  </div>
-
-  <script>
-    // 1. Pétalos y corazones flotantes
-    const particlesContainer = document.getElementById('particles-container');
-    const symbols = ['♥', '🌸', '✿', '♥'];
-
-    function createParticle() {
-      const el = document.createElement('div');
-      el.classList.add('particle');
-      el.innerText = symbols[Math.floor(Math.random() * symbols.length)];
-      el.style.left = Math.random() * 100 + 'vw';
-      el.style.fontSize = (Math.random() * 10 + 10) + 'px';
-      el.style.color = Math.random() > 0.5 ? '#c86d7b' : '#c59b6d';
-      const duration = Math.random() * 6 + 7;
-      el.style.animationDuration = duration + 's';
-      particlesContainer.appendChild(el);
-
-      setTimeout(() => {
-        el.remove();
-      }, duration * 1000);
-    }
-
-    setInterval(createParticle, 700);
-
-    // 2. Música de fondo a volumen bajito (25%)
-    const audio = document.getElementById('bg-music');
-    const musicBtn = document.getElementById('music-btn');
-    const musicLabel = document.getElementById('music-label');
-    audio.volume = 0.25;
-
-    function toggleMusic() {
-      if (audio.paused) {
-        audio.play().then(() => {
-          musicBtn.classList.add('playing');
-          musicLabel.innerText = 'Sonando';
-        }).catch(() => {});
-      } else {
-        audio.pause();
-        musicBtn.classList.remove('playing');
-        musicLabel.innerText = 'Pausada';
-      }
-    }
-
-    function startExperience() {
-      if (audio.paused) {
-        audio.play().then(() => {
-          musicBtn.classList.add('playing');
-          musicLabel.innerText = 'Sonando';
-        }).catch(() => {});
-      }
-      document.getElementById('contador-sec').scrollIntoView({ behavior: 'smooth' });
-    }
-
-    // 3. Contador en tiempo real (desde el 18 de diciembre de 2025 a las 01:00 AM)
-    const startDate = new Date('2025-12-18T01:00:00').getTime();
-
-    function updateCounter() {
-      const now = new Date().getTime();
-      const diff = Math.max(0, now - startDate);
-
-      const days = Math.floor(diff / (1000 * 60 * 60 * 24));
-      const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
-      const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
-      const seconds = Math.floor((diff % (1000 * 60)) / 1000);
-
-      document.getElementById('days').innerText = days;
-      document.getElementById('hours').innerText = String(hours).padStart(2, '0');
-      document.getElementById('minutes').innerText = String(minutes).padStart(2, '0');
-      document.getElementById('seconds').innerText = String(seconds).padStart(2, '0');
-    }
-
-    setInterval(updateCounter, 1000);
-    updateCounter();
-
-    // 4. Tarjetas interactivas
-    const reasons = [
-      "Salir a dar vueltas en el auto sin ningún destino, solo escuchando música y charlando con vos.",
-      "Nuestras salidas a merendar o a comer juntos, donde siempre nos terminamos riendo de cualquier cosa.",
-      "Dormir abrazados y sentir esa paz de tenerte cerca.",
-      "Salir a pasear juntos y disfrutar el tiempo sin apuro.",
-      "Me gusta todo de vos: tu sonrisa, tu forma de mirarme y cómo sos conmigo.",
-      "Lo fácil y lindo que se siente compartir cualquier momento simple a tu lado.",
-      "Saber que después de un año, seguís siendo mi persona favorita todos los días."
-    ];
-
-    let currentReason = 0;
-
-    function nextReason() {
-      const card = document.getElementById('reason-card');
-      const tag = document.getElementById('reason-tag');
-      const text = document.getElementById('reason-text');
-
-      card.classList.add('flipping');
-      setTimeout(() => {
-        currentReason = (currentReason + 1) % reasons.length;
-        tag.innerText = `Recuerdo ${currentReason + 1} de ${reasons.length}`;
-        text.innerText = reasons[currentReason];
-        card.classList.remove('flipping');
-      }, 200);
-    }
-
-    // 5. Canje de cupones con lluvia de corazones
-    function redeemCoupon(el) {
-      if (el.classList.contains('redeemed')) return;
-      el.classList.add('redeemed');
-      el.querySelector('.coupon-btn').innerText = 'Canjeado ♥';
-
-      for (let i = 0; i < 12; i++) {
-        setTimeout(createParticle, i * 60);
-      }
-    }
-
-    // 6. Abrir carta final
-    function openLetter() {
-      document.getElementById('letter-closed').style.display = 'none';
-      document.getElementById('letter-content').classList.add('open');
-      for (let i = 0; i < 15; i++) {
-        setTimeout(createParticle, i * 70);
-      }
-    }
-
-    // Animación de aparición al bajar
-    const sections = document.querySelectorAll('.section');
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('visible');
-        }
-      });
-    }, { threshold: 0.12 });
-
-    sections.forEach(sec => observer.observe(sec));
-  </script>
-</body>
-</html>
+          <img class="timeline-photo" src="
