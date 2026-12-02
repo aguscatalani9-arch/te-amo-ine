@@ -1,0 +1,923 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Agus & Ine — 1 Año Juntos</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-cream: #fdf8f5;
+      --bg-blush: #f8ece8;
+      --card-bg: #ffffff;
+      --primary: #9e3b4b;
+      --primary-light: #c86d7b;
+      --accent-gold: #c59b6d;
+      --text-main: #2f2426;
+      --text-muted: #6e5a5e;
+      --border-soft: rgba(158, 59, 75, 0.15);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: var(--bg-cream);
+      color: var(--text-main);
+      overflow-x: hidden;
+      line-height: 1.6;
+    }
+
+    h1, h2, h3, .serif {
+      font-family: 'Cormorant Garamond', serif;
+    }
+
+    /* Fondo de pétalos y corazones flotantes */
+    #particles-container {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 1;
+      overflow: hidden;
+    }
+
+    .particle {
+      position: absolute;
+      top: -10%;
+      opacity: 0.45;
+      animation: fall linear infinite;
+    }
+
+    @keyframes fall {
+      0% {
+        transform: translateY(0) rotate(0deg) translateX(0);
+        opacity: 0;
+      }
+      15% {
+        opacity: 0.5;
+      }
+      85% {
+        opacity: 0.4;
+      }
+      100% {
+        transform: translateY(115vh) rotate(360deg) translateX(25px);
+        opacity: 0;
+      }
+    }
+
+    /* Contenedor principal pensado para móvil */
+    .wrapper {
+      position: relative;
+      z-index: 2;
+      max-width: 480px;
+      margin: 0 auto;
+      padding: 0 20px 80px;
+    }
+
+    /* Botón flotante de música */
+    .music-toggle {
+      position: fixed;
+      top: 18px;
+      right: 18px;
+      z-index: 50;
+      background: rgba(255, 255, 255, 0.9);
+      backdrop-filter: blur(8px);
+      border: 1px solid var(--border-soft);
+      color: var(--primary);
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 500;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      box-shadow: 0 4px 15px rgba(158, 59, 75, 0.12);
+      cursor: pointer;
+      transition: transform 0.2s ease;
+    }
+
+    .music-toggle:active {
+      transform: scale(0.95);
+    }
+
+    .music-bars {
+      display: inline-flex;
+      align-items: flex-end;
+      height: 12px;
+      gap: 2px;
+    }
+
+    .music-bars span {
+      width: 2.5px;
+      background: var(--primary);
+      border-radius: 2px;
+      height: 4px;
+      transition: height 0.2s ease;
+    }
+
+    .music-toggle.playing .music-bars span:nth-child(1) { animation: bar 0.8s infinite ease-in-out; }
+    .music-toggle.playing .music-bars span:nth-child(2) { animation: bar 0.6s infinite ease-in-out 0.2s; }
+    .music-toggle.playing .music-bars span:nth-child(3) { animation: bar 0.9s infinite ease-in-out 0.4s; }
+
+    @keyframes bar {
+      0%, 100% { height: 4px; }
+      50% { height: 12px; }
+    }
+
+    /* Sección 1: Portada */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 40px 10px;
+    }
+
+    .badge {
+      display: inline-block;
+      font-size: 12px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--primary);
+      background: var(--bg-blush);
+      padding: 6px 16px;
+      border-radius: 999px;
+      margin-bottom: 16px;
+      font-weight: 600;
+    }
+
+    .hero h1 {
+      font-size: 52px;
+      font-weight: 600;
+      color: var(--primary);
+      line-height: 1.05;
+      margin-bottom: 8px;
+    }
+
+    .hero .subtitle {
+      font-size: 17px;
+      color: var(--text-muted);
+      margin-bottom: 24px;
+      font-style: italic;
+    }
+
+    /* Ramo de flores SVG animado */
+    .bouquet-box {
+      width: 220px;
+      height: 220px;
+      margin: 8px auto 28px;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      animation: floatBouquet 4s ease-in-out infinite;
+    }
+
+    @keyframes floatBouquet {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-8px); }
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      padding: 15px 32px;
+      border-radius: 999px;
+      font-size: 15px;
+      font-weight: 500;
+      letter-spacing: 0.5px;
+      cursor: pointer;
+      box-shadow: 0 10px 25px rgba(158, 59, 75, 0.25);
+      transition: all 0.25s ease;
+    }
+
+    .btn-primary:active {
+      transform: scale(0.96);
+    }
+
+    /* Títulos de sección */
+    .section {
+      padding-top: 64px;
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.8s ease, transform 0.8s ease;
+    }
+
+    .section.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .section-header {
+      text-align: center;
+      margin-bottom: 28px;
+    }
+
+    .section-header h2 {
+      font-size: 34px;
+      color: var(--primary);
+      font-weight: 600;
+      line-height: 1.15;
+    }
+
+    .section-header p {
+      font-size: 14px;
+      color: var(--text-muted);
+      margin-top: 6px;
+    }
+
+    /* Sección 2: Contador */
+    .counter-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border-soft);
+      border-radius: 24px;
+      padding: 26px 16px;
+      box-shadow: 0 12px 30px rgba(47, 36, 38, 0.04);
+      text-align: center;
+    }
+
+    .counter-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin-top: 14px;
+    }
+
+    .time-box {
+      background: var(--bg-cream);
+      border-radius: 16px;
+      padding: 14px 4px;
+      border: 1px solid rgba(158, 59, 75, 0.08);
+    }
+
+    .time-box span {
+      display: block;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 30px;
+      font-weight: 700;
+      color: var(--primary);
+      line-height: 1;
+    }
+
+    .time-box small {
+      display: block;
+      font-size: 11px;
+      color: var(--text-muted);
+      margin-top: 6px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    /* Sección 3: Línea de tiempo */
+    .timeline {
+      position: relative;
+      padding-left: 24px;
+    }
+
+    .timeline::before {
+      content: '';
+      position: absolute;
+      left: 7px;
+      top: 8px;
+      bottom: 8px;
+      width: 2px;
+      background: linear-gradient(to bottom, var(--primary-light), var(--accent-gold));
+      border-radius: 2px;
+    }
+
+    .timeline-item {
+      position: relative;
+      margin-bottom: 28px;
+      background: var(--card-bg);
+      border-radius: 20px;
+      padding: 16px;
+      border: 1px solid var(--border-soft);
+      box-shadow: 0 8px 24px rgba(47, 36, 38, 0.04);
+    }
+
+    .timeline-item::before {
+      content: '♥';
+      position: absolute;
+      left: -25px;
+      top: 18px;
+      width: 18px;
+      height: 18px;
+      background: var(--primary);
+      color: #fff;
+      font-size: 10px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 0 0 4px var(--bg-cream);
+    }
+
+    .timeline-date {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--accent-gold);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 4px;
+    }
+
+    .timeline-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 22px;
+      font-weight: 600;
+      color: var(--text-main);
+      margin-bottom: 10px;
+    }
+
+    .timeline-photo {
+      width: 100%;
+      height: 210px;
+      object-fit: cover;
+      border-radius: 14px;
+      margin-bottom: 10px;
+      background-color: var(--bg-blush);
+      display: block;
+    }
+
+    .timeline-desc {
+      font-size: 14px;
+      color: var(--text-muted);
+    }
+
+    /* Sección 4: Tarjetas interactivas */
+    .deck-container {
+      perspective: 1000px;
+    }
+
+    .reason-card {
+      background: linear-gradient(145deg, #ffffff, #fcf3f0);
+      border: 1px solid var(--border-soft);
+      border-radius: 24px;
+      padding: 36px 24px;
+      min-height: 210px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      box-shadow: 0 14px 30px rgba(158, 59, 75, 0.08);
+      cursor: pointer;
+      user-select: none;
+      transition: transform 0.35s ease, opacity 0.25s ease;
+    }
+
+    .reason-card.flipping {
+      transform: scale(0.95) rotateY(12deg);
+      opacity: 0.7;
+    }
+
+    .reason-tag {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      color: var(--accent-gold);
+      font-weight: 600;
+      margin-bottom: 12px;
+    }
+
+    .reason-text {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 26px;
+      font-weight: 600;
+      color: var(--text-main);
+      line-height: 1.25;
+    }
+
+    .tap-hint {
+      margin-top: 18px;
+      font-size: 12px;
+      color: var(--primary-light);
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    /* Sección 5: Cuponera */
+    .coupons-list {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .coupon {
+      background: var(--card-bg);
+      border: 1.5px dashed var(--primary-light);
+      border-radius: 18px;
+      padding: 18px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      cursor: pointer;
+      transition: all 0.25s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .coupon.redeemed {
+      background: var(--bg-blush);
+      border-style: solid;
+      border-color: var(--accent-gold);
+    }
+
+    .coupon-info h4 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 21px;
+      color: var(--primary);
+      font-weight: 700;
+    }
+
+    .coupon-info p {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .coupon-btn {
+      background: var(--bg-blush);
+      color: var(--primary);
+      border: none;
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      white-space: nowrap;
+      transition: all 0.2s ease;
+    }
+
+    .coupon.redeemed .coupon-btn {
+      background: var(--accent-gold);
+      color: #fff;
+    }
+
+    /* Sección 6: Carta final */
+    .envelope-wrapper {
+      background: var(--card-bg);
+      border: 1px solid var(--border-soft);
+      border-radius: 24px;
+      padding: 28px 22px;
+      box-shadow: 0 15px 35px rgba(47, 36, 38, 0.05);
+      position: relative;
+    }
+
+    .letter-closed {
+      text-align: center;
+      padding: 24px 10px;
+      cursor: pointer;
+    }
+
+    .wax-seal {
+      width: 64px;
+      height: 64px;
+      background: var(--primary);
+      color: #fff;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 26px;
+      margin: 0 auto 14px;
+      box-shadow: 0 6px 18px rgba(158, 59, 75, 0.3);
+      transition: transform 0.3s ease;
+    }
+
+    .letter-closed:hover .wax-seal {
+      transform: scale(1.08);
+    }
+
+    .letter-content {
+      display: none;
+      animation: fadeInLetter 0.8s ease forwards;
+    }
+
+    .letter-content.open {
+      display: block;
+    }
+
+    @keyframes fadeInLetter {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .letter-content p {
+      font-size: 15px;
+      color: var(--text-main);
+      margin-bottom: 16px;
+      line-height: 1.75;
+    }
+
+    .letter-sign {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 26px;
+      font-style: italic;
+      color: var(--primary);
+      margin-top: 20px;
+      text-align: right;
+    }
+
+    footer {
+      text-align: center;
+      margin-top: 48px;
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Audio de fondo: guardá el mp3 en la misma carpeta como "cancion.mp3" -->
+  <audio id="bg-music" loop preload="auto">
+    <source src="cancion.mp3" type="audio/mpeg">
+  </audio>
+
+  <button class="music-toggle" id="music-btn" onclick="toggleMusic()">
+    <div class="music-bars">
+      <span></span><span></span><span></span>
+    </div>
+    <span id="music-label">Música</span>
+  </button>
+
+  <!-- Pétalos y corazones flotantes -->
+  <div id="particles-container"></div>
+
+  <div class="wrapper">
+    <!-- 1. PORTADA -->
+    <section class="hero">
+      <span class="badge">18 de Diciembre</span>
+      <h1>Agus & Ine</h1>
+      <p class="subtitle">Un año desde que empezamos nuestra historia</p>
+
+      <!-- Ramo de flores ilustrado -->
+      <div class="bouquet-box">
+        <svg viewBox="0 0 240 240" width="220" height="220" xmlns="http://www.w3.org/2000/svg">
+          <!-- Papel del ramo -->
+          <polygon points="65,115 175,115 120,225" fill="#f2dcd6" stroke="#d9b2a9" stroke-width="2"/>
+          <polygon points="80,115 160,115 120,225" fill="#ebd0c8"/>
+          <!-- Tallos -->
+          <line x1="120" y1="120" x2="120" y2="195" stroke="#5b7a53" stroke-width="3"/>
+          <line x1="95" y1="115" x2="115" y2="190" stroke="#5b7a53" stroke-width="3"/>
+          <line x1="145" y1="115" x2="125" y2="190" stroke="#5b7a53" stroke-width="3"/>
+          <!-- Hojas -->
+          <ellipse cx="75" cy="105" rx="16" ry="8" transform="rotate(-30 75 105)" fill="#789c6e"/>
+          <ellipse cx="165" cy="105" rx="16" ry="8" transform="rotate(30 165 105)" fill="#789c6e"/>
+          <ellipse cx="120" cy="70" rx="14" ry="7" transform="rotate(-80 120 70)" fill="#8ab07f"/>
+          <!-- Flor Central (Rosa) -->
+          <g transform="translate(120, 95)">
+            <circle cx="0" cy="0" r="24" fill="#b84a5b"/>
+            <circle cx="-6" cy="-5" r="15" fill="#cf6374"/>
+            <circle cx="6" cy="-4" r="14" fill="#a83b4c"/>
+            <circle cx="0" cy="4" r="12" fill="#de7c8b"/>
+            <circle cx="0" cy="-1" r="6" fill="#8f2939"/>
+          </g>
+          <!-- Flor Izquierda -->
+          <g transform="translate(88, 108)">
+            <circle cx="0" cy="0" r="19" fill="#d98a96"/>
+            <circle cx="-4" cy="-3" r="11" fill="#ebb0b9"/>
+            <circle cx="4" cy="3" r="9" fill="#c26b78"/>
+            <circle cx="0" cy="0" r="4" fill="#9e3b4b"/>
+          </g>
+          <!-- Flor Derecha -->
+          <g transform="translate(152, 108)">
+            <circle cx="0" cy="0" r="19" fill="#d98a96"/>
+            <circle cx="4" cy="-3" r="11" fill="#ebb0b9"/>
+            <circle cx="-4" cy="3" r="9" fill="#c26b78"/>
+            <circle cx="0" cy="0" r="4" fill="#9e3b4b"/>
+          </g>
+          <!-- Flores pequeñas crema -->
+          <g transform="translate(102, 82)">
+            <circle cx="0" cy="0" r="13" fill="#fff3e6" stroke="#e6ccb2" stroke-width="1.5"/>
+            <circle cx="0" cy="0" r="4" fill="#c59b6d"/>
+          </g>
+          <g transform="translate(138, 82)">
+            <circle cx="0" cy="0" r="13" fill="#fff3e6" stroke="#e6ccb2" stroke-width="1.5"/>
+            <circle cx="0" cy="0" r="4" fill="#c59b6d"/>
+          </g>
+          <!-- Moño -->
+          <path d="M105,168 Q120,178 135,168" fill="none" stroke="#9e3b4b" stroke-width="4" stroke-linecap="round"/>
+          <polygon points="120,172 104,163 107,178" fill="#9e3b4b"/>
+          <polygon points="120,172 136,163 133,178" fill="#9e3b4b"/>
+          <circle cx="120" cy="172" r="4" fill="#7a2634"/>
+        </svg>
+      </div>
+
+      <button class="btn-primary" onclick="startExperience()">Abrir nuestro regalo ♥</button>
+    </section>
+
+    <!-- 2. CONTADOR EN TIEMPO REAL -->
+    <section class="section" id="contador-sec">
+      <div class="section-header">
+        <h2>Cada segundo con vos</h2>
+        <p>Desde el 18 de diciembre de 2025</p>
+      </div>
+      <div class="counter-card">
+        <div class="counter-grid">
+          <div class="time-box">
+            <span id="days">365</span>
+            <small>Días</small>
+          </div>
+          <div class="time-box">
+            <span id="hours">00</span>
+            <small>Horas</small>
+          </div>
+          <div class="time-box">
+            <span id="minutes">00</span>
+            <small>Minutos</small>
+          </div>
+          <div class="time-box">
+            <span id="seconds">00</span>
+            <small>Segundos</small>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. LÍNEA DE TIEMPO -->
+    <section class="section">
+      <div class="section-header">
+        <h2>Nuestros momentos</h2>
+        <p>Algunas fechas que me quedaron grabadas</p>
+      </div>
+
+      <div class="timeline">
+        <!-- Momento 1 -->
+        <div class="timeline-item">
+          <div class="timeline-date">5 de Septiembre, 2025</div>
+          <h3 class="timeline-title">Nuestro primer beso</h3>
+          <!-- FOTO 1: Reemplazá el src con tu foto (ej: src="foto1.jpg") -->
+          <img class="timeline-photo" src="https://i.postimg.cc/kDYqq76K/beso.jpg" alt="Nuestro primer beso">
+          <p class="timeline-desc">El momento en el que todo empezó a cambiar para bien.</p>
+        </div>
+
+        <!-- Momento 2 -->
+        <div class="timeline-item">
+          <div class="timeline-date">29 de Octubre, 2025</div>
+          <h3 class="timeline-title">Nuestra primera merienda</h3>
+          <!-- FOTO 2: Reemplazá el src con tu foto (ej: src="foto2.jpg") -->
+          <img class="timeline-photo" src="https://i.postimg.cc/DJYHkyCC/merienda.jpg" alt="Primera merienda">
+          <p class="timeline-desc">Charlando sin darnos cuenta de cómo pasaba el tiempo.</p>
+        </div>
+
+        <!-- Momento 3 -->
+        <div class="timeline-item">
+          <div class="timeline-date">14 de Noviembre, 2025</div>
+          <h3 class="timeline-title">La primera vez en mi casa</h3>
+          <!-- FOTO 3: Reemplazá el src con tu foto (ej: src="foto3.jpg") -->
+          <img class="timeline-photo" src="https://i.postimg.cc/s1vbP7x3/casa.jpg" alt="Primera vez en mi casa">
+          <p class="timeline-desc">Compartiendo mi lugar con vos por primera vez.</p>
+        </div>
+
+        <!-- Momento 4 -->
+        <div class="timeline-item">
+          <div class="timeline-date">1 de Abril, 2026</div>
+          <h3 class="timeline-title">Nuestra primera noche juntos en tu depto</h3>
+          <!-- FOTO 4: Reemplazá el src con tu foto (ej: src="foto4.jpg") -->
+          <img class="timeline-photo" src="https://i.postimg.cc/RWz8zYRx/depto.jpg" alt="Primera noche juntos">
+          <p class="timeline-desc">Dormir abrazados y despertarme al lado tuyo.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. TARJETAS INTERACTIVAS -->
+    <section class="section">
+      <div class="section-header">
+        <h2>Lo que amo de nosotros</h2>
+        <p>Tocá la tarjeta para ir pasando</p>
+      </div>
+
+      <div class="deck-container">
+        <div class="reason-card" id="reason-card" onclick="nextReason()">
+          <span class="reason-tag" id="reason-tag">Recuerdo 1 de 7</span>
+          <div class="reason-text" id="reason-text">Salir a dar vueltas en el auto sin ningún destino, solo escuchando música y charlando con vos.</div>
+          <div class="tap-hint">Tocá para ver otro ♥</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. CUPONERA DIGITAL -->
+    <section class="section">
+      <div class="section-header">
+        <h2>Vales para vos</h2>
+        <p>Tocá cualquiera para canjearlo cuando quieras</p>
+      </div>
+
+      <div class="coupons-list">
+        <div class="coupon" onclick="redeemCoupon(this)">
+          <div class="coupon-info">
+            <h4>Vale por una merienda o cena</h4>
+            <p>Vos elegís el lugar y lo que quieras pedir.</p>
+          </div>
+          <button class="coupon-btn">Canjear</button>
+        </div>
+
+        <div class="coupon" onclick="redeemCoupon(this)">
+          <div class="coupon-info">
+            <h4>Vale por una vuelta en auto</h4>
+            <p>Con tu música favorita y parada donde vos digas.</p>
+          </div>
+          <button class="coupon-btn">Canjear</button>
+        </div>
+
+        <div class="coupon" onclick="redeemCoupon(this)">
+          <div class="coupon-info">
+            <h4>Vale por noche de pelis y caricias</h4>
+            <p>Sin celulares, comida rica y dormir abrazados.</p>
+          </div>
+          <button class="coupon-btn">Canjear</button>
+        </div>
+
+        <div class="coupon" onclick="redeemCoupon(this)">
+          <div class="coupon-info">
+            <h4>Vale por un comodín libre</h4>
+            <p>Válido por cualquier plan o capricho que tengas ganas de hacer.</p>
+          </div>
+          <button class="coupon-btn">Canjear</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. CARTA FINAL -->
+    <section class="section">
+      <div class="section-header">
+        <h2>Para vos, Ine</h2>
+        <p>Unas palabras por nuestro primer año</p>
+      </div>
+
+      <div class="envelope-wrapper">
+        <div class="letter-closed" id="letter-closed" onclick="openLetter()">
+          <div class="wax-seal">♥</div>
+          <h3 class="serif" style="font-size: 24px; color: var(--primary);">Tocá el sello para abrir la carta</h3>
+          <p style="font-size: 13px; color: var(--text-muted); margin-top: 4px;">Escrita con todo mi amor</p>
+        </div>
+
+        <div class="letter-content" id="letter-content">
+          <p>Mi amor,</p>
+          <p>Ya paso bastante tiempo desde el 18 de diciembre. Cuando pienso y me acuerdo de cómo empezó todo —desde nuestro primer beso en bariloche, las primeras veces que saliamos a dar vuelta juntos— me doy cuenta de lo rápido que te volviste mi persona favorita y mi lugar seguro.</p>
+          <p>Me gusta todo de vos. Me encanta cómo sos, tu forma de ser conmigo y lo feliz que me hacés sentir todos los días. ME encanta compartir planes con vos sea planeado o que salga de imprevisto, con que estes vos ahi soy super feliz.</p>
+          <p>Gracias por acompañarme este año, por estar siempre y por compartir tus días conmigo. Ojalá y espero tenerte toda mi vida.</p>
+          <p>Te amo muchísimo, Ine. Feliz primer año.</p>
+          <div class="letter-sign">Con amor, Agus ♥</div>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      Hecho especialmente para vos • 18/12/2026
+    </footer>
+  </div>
+
+  <script>
+    // 1. Pétalos y corazones flotantes
+    const particlesContainer = document.getElementById('particles-container');
+    const symbols = ['♥', '🌸', '✿', '♥'];
+
+    function createParticle() {
+      const el = document.createElement('div');
+      el.classList.add('particle');
+      el.innerText = symbols[Math.floor(Math.random() * symbols.length)];
+      el.style.left = Math.random() * 100 + 'vw';
+      el.style.fontSize = (Math.random() * 10 + 10) + 'px';
+      el.style.color = Math.random() > 0.5 ? '#c86d7b' : '#c59b6d';
+      const duration = Math.random() * 6 + 7;
+      el.style.animationDuration = duration + 's';
+      particlesContainer.appendChild(el);
+
+      setTimeout(() => {
+        el.remove();
+      }, duration * 1000);
+    }
+
+    setInterval(createParticle, 700);
+
+    // 2. Música de fondo a volumen bajito (25%)
+    const audio = document.getElementById('bg-music');
+    const musicBtn = document.getElementById('music-btn');
+    const musicLabel = document.getElementById('music-label');
+    audio.volume = 0.25;
+
+    function toggleMusic() {
+      if (audio.paused) {
+        audio.play().then(() => {
+          musicBtn.classList.add('playing');
+          musicLabel.innerText = 'Sonando';
+        }).catch(() => {});
+      } else {
+        audio.pause();
+        musicBtn.classList.remove('playing');
+        musicLabel.innerText = 'Pausada';
+      }
+    }
+
+    function startExperience() {
+      if (audio.paused) {
+        audio.play().then(() => {
+          musicBtn.classList.add('playing');
+          musicLabel.innerText = 'Sonando';
+        }).catch(() => {});
+      }
+      document.getElementById('contador-sec').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    // 3. Contador en tiempo real (desde el 18 de diciembre de 2025 a las 01:00 AM)
+    const startDate = new Date('2025-12-18T01:00:00').getTime();
+
+    function updateCounter() {
+      const now = new Date().getTime();
+      const diff = Math.max(0, now - startDate);
+
+      const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+      const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+      const seconds = Math.floor((diff % (1000 * 60)) / 1000);
+
+      document.getElementById('days').innerText = days;
+      document.getElementById('hours').innerText = String(hours).padStart(2, '0');
+      document.getElementById('minutes').innerText = String(minutes).padStart(2, '0');
+      document.getElementById('seconds').innerText = String(seconds).padStart(2, '0');
+    }
+
+    setInterval(updateCounter, 1000);
+    updateCounter();
+
+    // 4. Tarjetas interactivas
+    const reasons = [
+      "Salir a dar vueltas en el auto sin ningún destino, solo escuchando música y charlando con vos.",
+      "Nuestras salidas a merendar o a comer juntos, donde siempre nos terminamos riendo de cualquier cosa.",
+      "Dormir abrazados y sentir esa paz de tenerte cerca.",
+      "Salir a pasear juntos y disfrutar el tiempo sin apuro.",
+      "Me gusta todo de vos: tu sonrisa, tu forma de mirarme y cómo sos conmigo.",
+      "Lo fácil y lindo que se siente compartir cualquier momento simple a tu lado.",
+      "Saber que después de un año, seguís siendo mi persona favorita todos los días."
+    ];
+
+    let currentReason = 0;
+
+    function nextReason() {
+      const card = document.getElementById('reason-card');
+      const tag = document.getElementById('reason-tag');
+      const text = document.getElementById('reason-text');
+
+      card.classList.add('flipping');
+      setTimeout(() => {
+        currentReason = (currentReason + 1) % reasons.length;
+        tag.innerText = `Recuerdo ${currentReason + 1} de ${reasons.length}`;
+        text.innerText = reasons[currentReason];
+        card.classList.remove('flipping');
+      }, 200);
+    }
+
+    // 5. Canje de cupones con lluvia de corazones
+    function redeemCoupon(el) {
+      if (el.classList.contains('redeemed')) return;
+      el.classList.add('redeemed');
+      el.querySelector('.coupon-btn').innerText = 'Canjeado ♥';
+
+      for (let i = 0; i < 12; i++) {
+        setTimeout(createParticle, i * 60);
+      }
+    }
+
+    // 6. Abrir carta final
+    function openLetter() {
+      document.getElementById('letter-closed').style.display = 'none';
+      document.getElementById('letter-content').classList.add('open');
+      for (let i = 0; i < 15; i++) {
+        setTimeout(createParticle, i * 70);
+      }
+    }
+
+    // Animación de aparición al bajar
+    const sections = document.querySelectorAll('.section');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        }
+      });
+    }, { threshold: 0.12 });
+
+    sections.forEach(sec => observer.observe(sec));
+  </script>
+</body>
+</html>
