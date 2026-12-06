@@ -972,7 +972,25 @@
       const btn = el.querySelector('.coupon-btn');
       if (btn) btn.innerText = 'Canjeado ♥';
       saveCouponsState();
+      
+      const input = el.querySelector('.coupon-input');
+      const tituloVale = el.querySelector('h4')?.innerText || 'Vale';
+      const textoVale = input ? input.value.trim() : '';
 
+  fetch('https://formspree.io/f/xqpbkwkj', {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+      'Accept': 'application/json'
+    },
+    body: JSON.stringify({
+      asunto: `Ine canjeó: ${tituloVale}`,
+      vale: tituloVale,
+      lo_que_escribio: textoVale || '(Sin texto escrito)',
+      fecha: new Date().toLocaleString('es-AR')
+    })
+  }).catch(() => {});
+      
       for (let i = 0; i < 12; i++) {
         setTimeout(createParticle, i * 60);
       }
